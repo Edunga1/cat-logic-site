@@ -87,7 +87,7 @@ export function Head(
 ) {
   const docTitle = extractDocTitle(data)
   return (
-    <title>Cat Logic{docTitle && ` - ${docTitle}`}</title>
+    <title>{docTitle && `${docTitle} | `}Cat Logic</title>
   )
 }
 
