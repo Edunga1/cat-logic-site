@@ -104,12 +104,6 @@ export default function Wiki({
     <PageLayout
       header={
         <>
-          <TitleContainer>
-            <HomeLink />
-            <Link href=".">
-              <Title>{title}</Title>
-            </Link>
-          </TitleContainer>
           <TitleBottom>
             {created && (
               <>
@@ -124,6 +118,12 @@ export default function Wiki({
               </>
             )}
           </TitleBottom>
+          <TitleContainer>
+            <HomeLink />
+            <Link href=".">
+              <Title>{title}</Title>
+            </Link>
+          </TitleContainer>
         </>
       }
     >
