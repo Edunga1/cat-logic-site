@@ -1,6 +1,7 @@
 import * as React from "react"
 import styled from "styled-components"
 import { Link as GatsbyLink } from "gatsby"
+import device from "../../constants/device"
 import theme from "../../constants/theme"
 import HomeLogo from "../atoms/HomeLogo"
 import SearchBox from "../molecules/SearchBox"
@@ -31,6 +32,11 @@ const GraphButton = styled(GatsbyLink)`
 const SearchBoxContainer = styled.div`
   width: 75%;
   margin-bottom: 1rem;
+  margin-left: auto;
+
+  @media (${device.larger}) {
+    margin-left: 0;
+  }
 
   > div {
     display: flex;
