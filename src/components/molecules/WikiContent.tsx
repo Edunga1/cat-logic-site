@@ -120,7 +120,7 @@ const Container = styled.div`
   blockquote {
     border-left: 4px solid ${theme.colors.lowlight};
     background-color: ${theme.colors.background};
-    padding: 1rem 1rem 1rem 1.5rem;
+    padding: .5rem 1rem .5rem 1.5rem;
     margin: 1.5rem 0;
     border-radius: 0 .5rem .5rem 0;
     font-style: italic;
