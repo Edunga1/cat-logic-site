@@ -37,24 +37,6 @@ const Title = styled.h1`
   color: ${theme.colors.foreground};
 `
 
-const TitleBottom = styled.dl`
-  display: grid;
-  grid-template-columns: auto auto;
-  column-gap: 0.25rem;
-  justify-content: end;
-  margin: 0;
-  font-size: .7rem;
-  color: ${theme.colors.lowlight};
-
-  > dt {
-    text-align: right;
-  }
-
-  > dd {
-    margin: 0;
-  }
-`
-
 const TocMain = styled(Toc)`
   display: block;
 
@@ -70,6 +52,17 @@ const TocSide = styled(Toc)`
 
 const RelatedLinksSide = styled(RelatedLinks)`
   max-width: 20rem;
+`
+
+const PageMetadata = styled.div`
+  max-width: 20rem;
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 0.25rem;
+  justify-content: start;
+  margin-top: 1rem;
+  font-size: .7rem;
+  color: ${theme.colors.lowlight};
 `
 
 export default function Wiki({
@@ -103,28 +96,12 @@ export default function Wiki({
   return (
     <PageLayout
       header={
-        <>
-          <TitleBottom>
-            {created && (
-              <>
-                <dt>Created:</dt>
-                <dd>{created.toLocaleDateString()}</dd>
-              </>
-            )}
-            {githubLink && (
-              <>
-                <dt>Modified:</dt>
-                <dd>{githubLink}</dd>
-              </>
-            )}
-          </TitleBottom>
-          <TitleContainer>
-            <HomeLink />
-            <Link href=".">
-              <Title>{title}</Title>
-            </Link>
-          </TitleContainer>
-        </>
+        <TitleContainer>
+          <HomeLink />
+          <Link href=".">
+            <Title>{title}</Title>
+          </Link>
+        </TitleContainer>
       }
     >
       <Main>
@@ -134,6 +111,20 @@ export default function Wiki({
       </Main>
       <RelatedLinksSide>{relatedLinks}</RelatedLinksSide>
       <TocSide contents={tableOfContents} />
+      <PageMetadata>
+        {created && (
+          <>
+            <dt>Created:</dt>
+            <dd>{created.toLocaleDateString()}</dd>
+          </>
+        )}
+        {githubLink && (
+          <>
+            <dt>Modified:</dt>
+            <dd>{githubLink}</dd>
+          </>
+        )}
+      </PageMetadata>
     </PageLayout>
   )
 }
